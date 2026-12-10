@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meme Generator</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #171923;
+        color: white;
+        margin: 0;
+        padding: 30px 15px;
+        text-align: center;
+      }
+
+      .container {
+        max-width: 650px;
+        margin: auto;
+      }
+
+      h1 {
+        color: #ffcc00;
+        font-size: 36px;
+      }
+
+      .card {
+        background: #262a38;
+        padding: 25px;
+        border-radius: 0;
+        margin-top: 25px;
+        text-align: left;
+      }
+
+      label {
+        display: block;
+        margin: 15px 0 7px;
+        font-weight: bold;
+      }
+
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #555;
+        border-radius: 0;
+        background: #363b4c;
+        color: white;
+      }
+
+      input[type="file"] {
+        cursor: pointer;
+      }
+
+      button {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 14px;
+        margin-top: 25px;
+        border: none;
+        border-radius: 0;
+        background: #ffcc00;
+        color: #171923;
+        font-weight: bold;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+      }
+
+      button:hover {
+        background: #ffe066;
+      }
+
+      .result {
+        text-align: center;
+      }
+
+      .result img {
+        max-width: 100%;
+        border-radius: 0;
+      }
+
+      .error {
+        color: #ff7777;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Meme Generator</h1>
+
+      <div class="card">
+        <form
+          method="POST"
+          action="{{ url_for('index') }}"
+          enctype="multipart/form-data"
+        >
+          <label for="image">Izberi sliko:</label>
+          <input
+            type="file"
+            id="image"
+            name="image"
+            accept="image/*"
+            required
+          />
+
+          <label for="top_text">Zgornji napis:</label>
+          <input
+            type="text"
+            id="top_text"
+            name="top_text"
+            maxlength="80"
+            placeholder="Zgornji napis"
+          />
+
+          <label for="bottom_text">Spodnji napis:</label>
+          <input
+            type="text"
+            id="bottom_text"
+            name="bottom_text"
+            maxlength="80"
+            placeholder="Spodnji napis"
+          />
+
+          <button type="submit">Generiraj meme</button>
+        </form>
+      </div>
+
+      {% if napaka %}
+      <p class="error">{{ napaka }}</p>
+      {% endif %} {% if rezultat %}
+      <div class="card result">
+        <h2>Tvoj meme je pripravljen!</h2>
+        <img src="{{ rezultat }}" alt="Generiran meme" />
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
